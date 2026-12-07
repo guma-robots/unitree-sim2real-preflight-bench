@@ -1,0 +1,37 @@
+{
+  "robot_profile": "g1_29dof",
+  "history_len": 1,
+  "expected_obs_dim": 96,
+  "expected_action_dim": 29,
+  "clip_obs": 100.0,
+  "clip_actions": 10.0,
+  "sim_quat_order": "wxyz",
+  "sdk2_quat_order": "wxyz",
+  "quat_remap_enabled": false,
+  "obs_terms": [
+    {
+      "name": "base_ang_vel",
+      "dim": 3
+    },
+    {
+      "name": "projected_gravity",
+      "dim": 3
+    },
+    {
+      "name": "velocity_commands",
+      "dim": 3
+    },
+    {
+      "name": "joint_pos_rel",
+      "dim": 29
+    },
+    {
+      "name": "joint_vel",
+      "dim": 29
+    },
+    {
+      "name": "last_actions",
+      "dim": 29
+    }
+  ]
+}
