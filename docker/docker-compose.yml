@@ -1,0 +1,61 @@
+# Out-of-the-box ROS 2 (Humble / Jazzy) + CycloneDDS Stack for Unitree G1 / H2-X / Go2 / B2
+# Set ROS_DISTRO=jazzy in your shell to switch from Humble to Jazzy.
+# Usage:
+#   1) Generate your NIC config:
+#        cyclonedds-doctor generate-xml --iface eth0 --robot g1 --out docker/cyclonedds.xml
+#   2) Verify host networking inside container:
+#        docker compose -f docker/docker-compose.yml --profile doctor run --rm dds-doctor
+#   3) Launch interactive ROS 2 shell with rmw_cyclonedds_cpp pre-configured:
+#        docker compose -f docker/docker-compose.yml run --rm ros2-unitree
+
+services:
+  ros2-unitree:
+    image: ros:${ROS_DISTRO:-humble}-ros-base
+    network_mode: host
+    ipc: host
+    stdin_open: true
+    tty: true
+    environment:
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      CYCLONEDDS_URI: file:///etc/cyclonedds/cyclonedds.xml
+      ROS_DOMAIN_ID: "${ROS_DOMAIN_ID:-0}"
+      ROS_LOCALHOST_ONLY: "0"
+      ROS_AUTOMATIC_DISCOVERY_RANGE: SUBNET
+      ROS_DISTRO_NAME: "${ROS_DISTRO:-humble}"
+    volumes:
+      - ./cyclonedds.xml:/etc/cyclonedds/cyclonedds.xml:ro
+    command:
+      - bash
+      - -lc
+      - >-
+        apt-get update -qq &&
+        apt-get install -y -qq ros-$${ROS_DISTRO_NAME}-rmw-cyclonedds-cpp iproute2 >/dev/null &&
+        source /opt/ros/$${ROS_DISTRO_NAME}/setup.bash &&
+        echo "[OK] ROS 2 $${ROS_DISTRO_NAME} + rmw_cyclonedds_cpp ready (ROS_DOMAIN_ID=$${ROS_DOMAIN_ID})" &&
+        ros2 topic list &&
+        exec bash
+
+  dds-doctor:
+    image: python:3.12-slim
+    profiles: ["doctor"]
+    network_mode: host
+    environment:
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      CYCLONEDDS_URI: file:///etc/cyclonedds/cyclonedds.xml
+      ROS_DOMAIN_ID: "${ROS_DOMAIN_ID:-0}"
+      ROS_LOCALHOST_ONLY: "0"
+      ROS_AUTOMATIC_DISCOVERY_RANGE: SUBNET
+    volumes:
+      - ./cyclonedds.xml:/etc/cyclonedds/cyclonedds.xml:ro
+    command:
+      - python3
+      - -c
+      - >-
+        import os, socket;
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM);
+        s.settimeout(1.0);
+        s.bind(("127.0.0.1", 0));
+        p = s.getsockname()[1];
+        s.sendto(b"ok", ("127.0.0.1", p));
+        assert s.recvfrom(8)[0] == b"ok";
+        print("DDS_CONTAINER_LOCAL_UDP_OK", os.environ.get("RMW_IMPLEMENTATION"), os.environ.get("CYCLONEDDS_URI"))

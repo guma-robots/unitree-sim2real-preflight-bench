@@ -1,0 +1,3 @@
+include LICENSE NOTICE README.md README_zh.md SECURITY.md
+include examples/*.json
+include docker/*.yml docker/*.xml

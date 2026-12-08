@@ -1,55 +1,89 @@
-> **⭐ Part of the All-in-One [GUMA Unitree Toolkit (`guma-unitree-devkit`)](https://github.com/guma-robots/guma-unitree-devkit)** — install the complete Unitree engineering stack with one command, or try the **[Zero-Login 3D Sandbox](https://www.lllrobots.com/studio-demo/?lang=en&utm_source=github&utm_medium=module_banner)**.
-
 <div align="center">
-  <h1>Unitree Sim2Real Deployment Checker</h1>
-  <p><strong>Catch joint-order mismatches, unsafe PD gains, decimation bugs, and quaternion sign errors between Isaac Lab 3.0, MuJoCo &amp; <code>unitree_sdk2</code> before powering on your robot.</strong></p>
+  <h1>Unitree CycloneDDS Doctor &amp; Sim2Real Preflight</h1>
+  <p><strong>Zero-dependency Day-1 ROS 2 / CycloneDDS network diagnostic CLI (<code>cyclonedds-doctor</code>), pitfall-proof <code>cyclonedds.xml</code> &amp; ROS 2 Humble/Jazzy Docker generator, and Isaac Lab / MuJoCo / <code>unitree_sdk2</code> Sim2Real deployment validator for Unitree G1, H2-X, Go2 &amp; B2.</strong></p>
   <p>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square" alt="License"></a>
-    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
-    <img src="https://img.shields.io/badge/Robots-G1_%7C_H2--X_%7C_Go2_%7C_B2-0F172A?style=flat-square" alt="Unitree G1 H2-X Go2 B2">
-    <a href="https://github.com/guma-robots/guma-unitree-devkit"><img src="https://img.shields.io/badge/Toolkit-guma--unitree--devkit-16A34A?style=flat-square" alt="GUMA Unitree Toolkit"></a>
+    <span>🌎 <strong>English</strong></span> |
+    <a href="README_zh.md">🇨🇳 简体中文</a>
   </p>
   <p>
-    <a href="https://www.lllrobots.com/assets/github-media/vid_g1_sim2real_robustness_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_sim2real_robustness.gif" width="82%" alt="Unitree G1 Sim-to-Real Push Recovery and MuJoCo Alignment"></a><br>
-    <sub>Click the animation to watch the full 1080p Unitree G1 Sim-to-Real recovery clip</sub>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square" alt="Apache 2.0 License"></a>
+    <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
+    <img src="https://img.shields.io/badge/Version-v2.0.0-16A34A?style=flat-square" alt="v2.0.0">
+    <img src="https://img.shields.io/badge/Robots-G1_%7C_H2--X_%7C_Go2_%7C_B2-0F172A?style=flat-square" alt="Unitree G1 H2-X Go2 B2">
+    <a href="https://github.com/guma-robots/guma-unitree-devkit"><img src="https://img.shields.io/badge/Part_of-GUMA_Unitree_Toolkit-F59E0B?style=flat-square" alt="Part of GUMA Unitree Toolkit"></a>
+  </p>
+  <p>
+    <a href="https://www.lllrobots.com/assets/github-media/vid_g1_sim2real_robustness_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_sim2real_robustness.gif" width="80%" alt="Unitree G1 Sim-to-Real Push Recovery and MuJoCo Alignment"></a><br>
+    <sub>Click the GIF to watch the full 1080p Unitree G1 Sim-to-Real disturbance recovery clip</sub>
   </p>
 </div>
 
-## What It Checks
+## ⚡ 30-Second Quickstart (`v2.0.0`)
 
-- **Joint Mapping (`check-mapping`)**: Verifies 1-to-1 Sim-to-SDK2 joint order bijection, default joint poses, and action scales for `g1_29dof`, `h2_x_31dof`, `go2_12dof`, and `b2_12dof`.
-- **PD Gains &amp; Control Rate (`check-gains`)**: Screens `kp` / `kd` / torque caps (`0.90x` margin), flags undamped `kp > 0, kd == 0`, checks damping E-stop floors, and verifies exact `low_level_hz % policy_hz == 0` decimation.
-- **Observation Alignment (`check-obs`)**: Catches observation vector length drift and `wxyz` / `xyzw` quaternion ordering bugs before hardware runs.
-- **Full Bundle Audit (`audit-bundle`)**: Runs all checks together with a physical deployment safety checklist (MuJoCo check, overhead gantry, wired E-stop).
-
-## ⚡ Quickstart
+Runs on **pure Python `3.10+` with zero external dependencies**:
 
 ```bash
-pip install --no-deps git+https://github.com/guma-robots/unitree-sim2real-preflight-bench.git
+# 1. Install
+pip install git+https://github.com/guma-robots/unitree-sim2real-preflight-bench.git
+
+# 2. Diagnose local NICs, MTU, host-local UDP sockets, kernel rmem/wmem & RMW_IMPLEMENTATION conflicts
+cyclonedds-doctor diagnose --robot g1
+
+# 3. Benchmark host-local UDP loopback & multicast (TTL=0) socket latency
+cyclonedds-doctor udp-probe --count 5
+
+# 4. Generate a pitfall-proof CycloneDDS 0.10.x XML bound to your wired robot NIC (add --peer-ip if switches block multicast)
+cyclonedds-doctor generate-xml --iface eth0 --robot g1 --domain-id 0 --out cyclonedds.xml
+
+# 5. Scaffold a turnkey ROS 2 Humble or Jazzy + CycloneDDS host-network Docker stack in one command
+cyclonedds-doctor init-docker --out-dir ./unitree-ros2-stack --iface eth0 --robot g1 --ros-distro humble
+# -> cd unitree-ros2-stack && docker compose --profile doctor run --rm dds-doctor
+
+# 6. Validate Isaac Lab / MuJoCo / unitree_sdk2 Sim2Real joint mappings, PD gains & obs contracts (from a repo checkout)
 unitree-sim2real profiles
 unitree-sim2real audit-bundle examples/sample_g1_bundle.json --strict
 ```
 
-## 🤖 Supported Unitree Whole-Robot Profiles
+## ✨ What's New in `v2.0.0`
 
-<p align="center">
-  <img src="https://www.lllrobots.com/assets/github-media/hardware_support_matrix.png" width="96%" alt="Supported Unitree Whole-Robot Matrix">
-</p>
+| Capability | Command / Module | What It Solves |
+| --- | --- | --- |
+| **Live CycloneDDS &amp; ROS 2 Network Doctor** | `cyclonedds-doctor diagnose` / `udp-probe` (`cyclonedds_doctor.py`) | Probes real local NICs (`physical`, `operstate`, `MTU < 1500`, `IFF_MULTICAST`, Wi-Fi/Docker/TUN traps), runs host-local OS UDP loopback &amp; multicast (`239.255.0.1`, `TTL=0`) socket probes, checks Linux `rmem_max`/`wmem_max`, and catches `RMW_IMPLEMENTATION != rmw_cyclonedds_cpp`, domain mismatch, `ROS_LOCALHOST_ONLY=1`, and `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` conflicts |
+| **Pitfall-Proof `cyclonedds.xml` Generator** | `cyclonedds-doctor generate-xml` | Generates validated CycloneDDS 0.10.x XML bound explicitly to `eth0/enp*` for Unitree **G1 / H2-X / Go2 / B2** with fragmentation-safe `MaxMessageSize=1472B` / `FragmentSize=1400B`, safe stock-Linux defaults (opt-in `--min-rcvbuf-mb`), optional unicast `--peer-ip` peers, and copy-paste `export` commands |
+| **Turnkey ROS 2 Humble &amp; Jazzy Docker Stack** | `cyclonedds-doctor init-docker` &amp; `docker/docker-compose.yml` | Ready-to-run `network_mode: host` + `ipc: host` ROS 2 Humble / Jazzy compose stack with `rmw_cyclonedds_cpp` and read-only `cyclonedds.xml` mount |
+| **Sim2Real Mapping, PD Gain &amp; Obs Auditors** | `unitree-sim2real check-{mapping,gains,obs}` / `audit-bundle` | Full `v1.0.0` backward compatibility: exact rational `0.90x` torque/limit screening, undamped `kp > 0, kd == 0` guard, `low_level_hz % policy_hz == 0` decimation check, and `wxyz`/`xyzw` quaternion contract verification |
 
-This module powers `guma sim2real` inside **[GUMA Unitree Toolkit](https://github.com/guma-robots/guma-unitree-devkit)**.
-
-<details>
-<summary><strong>Development &amp; Local Tests</strong></summary>
+## 🐳 Ready-to-Run ROS 2 Docker Compose (`docker/docker-compose.yml`)
 
 ```bash
-python3 -IB -m unittest discover -s tests -v
+# Generate NIC-bound config into docker/cyclonedds.xml
+cyclonedds-doctor generate-xml --iface eth0 --robot g1 --out docker/cyclonedds.xml
+
+# Verify host-network UDP inside container (supports ROS_DISTRO=humble or ROS_DISTRO=jazzy)
+ROS_DISTRO=humble docker compose -f docker/docker-compose.yml --profile doctor run --rm dds-doctor
+
+# Launch ROS 2 shell with rmw_cyclonedds_cpp pre-wired
+ROS_DISTRO=humble docker compose -f docker/docker-compose.yml run --rm ros2-unitree
 ```
 
-- Pure Python 3.10+ standard library; runs locally or in CI without GPU or live robot hardware.
-- Always run a full `unitree_mujoco` verification and use a load-rated gantry + wired E-stop on physical humanoids.
+Part of the open-source **[GUMA Unitree Toolkit (`guma-unitree-devkit`)](https://github.com/guma-robots/guma-unitree-devkit)**.
+
+## ⚠️ Safety &amp; Scope Notes
+
+- `cyclonedds-doctor` sends host-local UDP probes (`127.0.0.1` and multicast `TTL=0`) only — zero packets are transmitted onto your LAN or to live robot motors.
+- Always test policies in `unitree_mujoco` first and deploy onto physical Unitree humanoids (`G1`, `H2-X` research/static scope) with an overhead gantry and wired hardware E-stop.
+
+<details>
+<summary><strong>🛠️ Development &amp; Testing</strong></summary>
+
+```bash
+pip install --no-build-isolation --no-deps .
+python3 -IB -W error -m unittest discover -s tests -v
+```
 
 </details>
 
-## License
+## 📄 License &amp; Maintainer
 
-Code and documentation are released under [Apache-2.0](LICENSE). Commercial software &amp; hardware licensing details are in [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
+Code and documentation are released under the **Apache-2.0 License** ([`LICENSE`](LICENSE)). See [`SECURITY.md`](SECURITY.md) for security reporting.
+Maintained by [GUMA Robots](https://www.lllrobots.com/) — commercial fleet &amp; motion tools: GUMA Robots Studio &amp; GUMA Motion Studio.

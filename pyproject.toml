@@ -1,17 +1,17 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "unitree-sim2real-preflight-bench"
-version = "1.0.0"
-description = "Zero-dependency pure-stdlib offline Sim2Real pre-flight validator for Isaac Lab 3.0, MuJoCo, and unitree_sdk2 configs on Unitree G1, H2-X, Go2, and B2."
+version = "2.0.0"
+description = "Zero-dependency CycloneDDS/ROS 2 network doctor (NIC/MTU/UDP-multicast/RMW), cyclonedds.xml & Humble/Jazzy Docker generator, plus Isaac Lab / MuJoCo / SDK2 Sim2Real validator for Unitree G1, H2-X, Go2 & B2."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
 dependencies = []
 authors = [{name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}]
-keywords = ["unitree", "sim2real", "isaac-lab", "mujoco", "unitree-g1", "unitree-go2", "unitree-b2", "robotics", "guma-robots"]
+keywords = ["unitree", "cyclonedds", "ros2", "sim2real", "isaac-lab", "mujoco", "unitree-g1", "unitree-go2", "unitree-b2", "robotics"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "License :: OSI Approved :: Apache Software License",
@@ -24,11 +24,11 @@ classifiers = [
 
 [project.scripts]
 unitree-sim2real = "unitree_sim2real.cli:main"
+cyclonedds-doctor = "unitree_sim2real.cli:doctor_main"
 
 [project.urls]
 Homepage = "https://github.com/guma-robots/unitree-sim2real-preflight-bench"
 Repository = "https://github.com/guma-robots/unitree-sim2real-preflight-bench"
-Documentation = "https://www.lllrobots.com/en/opensource-hub.html"
 
 [tool.setuptools.packages.find]
 where = ["src"]
