@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Unitree CycloneDDS Doctor &amp; Sim2Real Preflight</h1>
-  <p><strong>Zero-dependency Day-1 ROS 2 / CycloneDDS network diagnostic CLI (<code>cyclonedds-doctor</code>), pitfall-proof <code>cyclonedds.xml</code> &amp; ROS 2 Humble/Jazzy Docker generator, and Isaac Lab / MuJoCo / <code>unitree_sdk2</code> Sim2Real deployment validator for Unitree G1, H2-X, Go2 &amp; B2.</strong></p>
+  <p><strong>Zero-dependency Day-1 ROS 2 / CycloneDDS network diagnostic CLI (<code>cyclonedds-doctor</code>), pitfall-proof <code>cyclonedds.xml</code> &amp; ROS 2 Humble/Jazzy Docker generator, and Isaac Lab / MuJoCo / <code>unitree_sdk2</code> Sim2Real deployment validator for Unitree G1, H2-X, R1 / R1-7a, Go2 &amp; B2.</strong></p>
   <p>
     <span>🌎 <strong>English</strong></span> |
     <a href="README_zh.md">🇨🇳 简体中文</a>
@@ -8,20 +8,20 @@
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square" alt="Apache 2.0 License"></a>
     <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
-    <img src="https://img.shields.io/badge/Version-v2.0.0-16A34A?style=flat-square" alt="v2.0.0">
-    <img src="https://img.shields.io/badge/Robots-G1_%7C_H2--X_%7C_Go2_%7C_B2-0F172A?style=flat-square" alt="Unitree G1 H2-X Go2 B2">
+    <img src="https://img.shields.io/badge/Version-v2.1.0-16A34A?style=flat-square" alt="v2.1.0">
+    <img src="https://img.shields.io/badge/Robots-G1_%7C_H2--X_%7C_R1_%7C_Go2_%7C_B2-0F172A?style=flat-square" alt="Unitree G1 H2-X R1 Go2 B2">
     <a href="https://github.com/guma-robots/guma-unitree-devkit"><img src="https://img.shields.io/badge/Part_of-GUMA_Unitree_Toolkit-F59E0B?style=flat-square" alt="Part of GUMA Unitree Toolkit"></a>
   </p>
   <p>
     <sub><strong>Systems &amp; Benchmarks:</strong> <a href="https://github.com/guma-robots/guma-robots-studio"><code>guma-robots-studio</code></a> (L0–L6 Spatial Brain + <a href="https://github.com/guma-robots/guma-robots-studio/blob/main/tools/validate_semantic_map.py"><code>validate_semantic_map.py</code></a>) &middot; <a href="https://github.com/guma-robots/guma-motion-studio"><code>guma-motion-studio</code></a> (50 Hz Anti-Jitter + <a href="https://github.com/guma-robots/guma-motion-studio/blob/main/tools/audit_seam_continuity.py"><code>audit_seam_continuity.py</code></a>) &middot; <a href="https://www.lllrobots.com/studio-demo/">Interactive 3D Studio Sandbox</a> &middot; <a href="https://www.lllrobots.com/en/opensource-hub.html">Sim2Real Preflight Benchmarks</a></sub>
   </p>
   <p>
-    <a href="https://www.lllrobots.com/assets/github-media/vid_g1_sim2real_robustness_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_sim2real_robustness.gif" width="80%" alt="Unitree G1 Sim-to-Real Push Recovery and MuJoCo Alignment"></a><br>
-    <sub>Click the GIF to watch the full 1080p Unitree G1 Sim-to-Real disturbance recovery clip</sub>
+    <a href="https://www.lllrobots.com/studio-demo/"><img src="https://cdn.lllrobots.com/assets/gifs/studio_ops/op_rs_06_sim2real_physical_loop.webp" width="82%" alt="Sim2Real Preflight and Physical Verification Loop"></a><br>
+    <sub>Interactive Sim2Real verification loop (WebP workflow) — click to open the <a href="https://www.lllrobots.com/studio-demo/">3D Studio Sandbox</a></sub>
   </p>
 </div>
 
-## ⚡ 30-Second Quickstart (`v2.0.0`)
+## ⚡ 30-Second Quickstart (`v2.1.0`)
 
 Runs on **pure Python `3.10+` with zero external dependencies**:
 
@@ -36,7 +36,7 @@ cyclonedds-doctor diagnose --robot g1
 cyclonedds-doctor udp-probe --count 5
 
 # 4. Generate a pitfall-proof CycloneDDS 0.10.x XML bound to your wired robot NIC (add --peer-ip if switches block multicast)
-cyclonedds-doctor generate-xml --iface eth0 --robot g1 --domain-id 0 --out cyclonedds.xml
+cyclonedds-doctor generate-xml --iface eth0 --robot r1-7a --domain-id 0 --out cyclonedds.xml
 
 # 5. Scaffold a turnkey ROS 2 Humble or Jazzy + CycloneDDS host-network Docker stack in one command
 cyclonedds-doctor init-docker --out-dir ./unitree-ros2-stack --iface eth0 --robot g1 --ros-distro humble
@@ -45,16 +45,20 @@ cyclonedds-doctor init-docker --out-dir ./unitree-ros2-stack --iface eth0 --robo
 # 6. Validate Isaac Lab / MuJoCo / unitree_sdk2 Sim2Real joint mappings, PD gains & obs contracts (from a repo checkout)
 unitree-sim2real profiles
 unitree-sim2real audit-bundle examples/sample_g1_bundle.json --strict
+unitree-sim2real audit-bundle examples/sample_h2x_bundle.json --strict
+unitree-sim2real audit-bundle examples/sample_r1_7a_bundle.json --strict
+unitree-sim2real check-presets --strict
 ```
 
-## ✨ What's New in `v2.0.0`
+## ✨ What's New in `v2.1.0`
 
 | Capability | Command / Module | What It Solves |
 | --- | --- | --- |
-| **Live CycloneDDS &amp; ROS 2 Network Doctor** | `cyclonedds-doctor diagnose` / `udp-probe` (`cyclonedds_doctor.py`) | Probes real local NICs (`physical`, `operstate`, `MTU < 1500`, `IFF_MULTICAST`, Wi-Fi/Docker/TUN traps), runs host-local OS UDP loopback &amp; multicast (`239.255.0.1`, `TTL=0`) socket probes, checks Linux `rmem_max`/`wmem_max`, and catches `RMW_IMPLEMENTATION != rmw_cyclonedds_cpp`, domain mismatch, `ROS_LOCALHOST_ONLY=1`, and `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` conflicts |
-| **Pitfall-Proof `cyclonedds.xml` Generator** | `cyclonedds-doctor generate-xml` | Generates validated CycloneDDS 0.10.x XML bound explicitly to `eth0/enp*` for Unitree **G1 / H2-X / Go2 / B2** with fragmentation-safe `MaxMessageSize=1472B` / `FragmentSize=1400B`, safe stock-Linux defaults (opt-in `--min-rcvbuf-mb`), optional unicast `--peer-ip` peers, and copy-paste `export` commands |
-| **Turnkey ROS 2 Humble &amp; Jazzy Docker Stack** | `cyclonedds-doctor init-docker` &amp; `docker/docker-compose.yml` | Ready-to-run `network_mode: host` + `ipc: host` ROS 2 Humble / Jazzy compose stack with `rmw_cyclonedds_cpp` and read-only `cyclonedds.xml` mount |
-| **Sim2Real Mapping, PD Gain &amp; Obs Auditors** | `unitree-sim2real check-{mapping,gains,obs}` / `audit-bundle` | Full `v1.0.0` backward compatibility: exact rational `0.90x` torque/limit screening, undamped `kp > 0, kd == 0` guard, `low_level_hz % policy_hz == 0` decimation check, and `wxyz`/`xyzw` quaternion contract verification |
+| **Upstream `h2x_YH.urdf` + Unitree `R1` / `R1-7a` Profiles** | `unitree-sim2real profiles` &amp; `check-presets` (`profiles.py`) | Aligns `h2_x_31dof` head joint order (`head_pitch_joint`, `head_yaw_joint`) with `unitreerobotics/unitree_ros`, adds `r1_26dof` &amp; `r1_7a_14dof` (`unitree_robotskills` dual-arm manipulation presets), ships runnable `examples/sample_h2x_bundle.json` and `examples/sample_r1_7a_bundle.json`, and audits all bundled profiles + example bundles in one strict CI command (`check-presets --strict`) |
+| **Cross-Platform `CYCLONEDDS_URI` Parsing** | `cyclonedds_doctor.py` (`_resolve_file_uri`) | Fixes Windows drive-letter `file://C:\...` and `file:///C:/...` path parsing in addition to POSIX `file:///...` URIs during XML auditing |
+| **Live CycloneDDS &amp; ROS 2 Network Doctor** | `cyclonedds-doctor diagnose` / `udp-probe` | Probes real local NICs (`physical`, `operstate`, `MTU < 1500`, `IFF_MULTICAST`, Wi-Fi/Docker/TUN traps), runs host-local OS UDP loopback &amp; multicast (`239.255.0.1`, `TTL=0`) socket probes, checks Linux `rmem_max`/`wmem_max`, and catches `RMW_IMPLEMENTATION != rmw_cyclonedds_cpp`, domain mismatch, `ROS_LOCALHOST_ONLY=1`, and `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` conflicts |
+| **Pitfall-Proof `cyclonedds.xml` &amp; Docker Stack** | `cyclonedds-doctor generate-xml` / `init-docker` | Generates validated CycloneDDS 0.10.x XML bound explicitly to `eth0/enp*` for **G1 / H2-X / R1 / R1-7a / Go2 / B2** (`MaxMessageSize=1472B` / `FragmentSize=1400B`) plus a turnkey ROS 2 Humble / Jazzy `network_mode: host` Docker Compose stack |
+| **Sim2Real Mapping, PD Gain &amp; Obs Auditors** | `unitree-sim2real check-{mapping,gains,obs}` / `audit-bundle` | Exact rational `0.90x` torque/limit screening, undamped `kp > 0, kd == 0` guard, `low_level_hz % policy_hz == 0` decimation check, and `wxyz`/`xyzw` quaternion contract verification |
 
 ## 🐳 Ready-to-Run ROS 2 Docker Compose (`docker/docker-compose.yml`)
 

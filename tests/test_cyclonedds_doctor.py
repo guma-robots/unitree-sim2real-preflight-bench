@@ -32,8 +32,8 @@ from unitree_sim2real.io_safety import InputValidationError
 
 
 class TestCycloneDdsDoctor(unittest.TestCase):
-    def test_version_is_2_0_0(self) -> None:
-        self.assertEqual(__version__, "2.0.0")
+    def test_version_is_2_1_0(self) -> None:
+        self.assertEqual(__version__, "2.1.0")
 
     def test_discover_interfaces_and_real_udp_probes(self) -> None:
         ifaces = discover_interfaces(redact_ips=True)
@@ -100,7 +100,7 @@ class TestCycloneDdsDoctor(unittest.TestCase):
         self.assertEqual(red["interfaces"], ["198.x.x.42"])
 
     def test_generate_xml_all_4_robots_and_unicast_peers_and_validation(self) -> None:
-        for rob in ("g1", "h2x", "go2", "b2"):
+        for rob in ("g1", "h2x", "r1", "r1-7a", "go2", "b2"):
             res = generate_cyclonedds_xml(
                 iface="enp3s0",
                 robot=rob,

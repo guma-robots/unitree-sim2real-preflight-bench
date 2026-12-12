@@ -23,8 +23,38 @@ _G1_29DOF_JOINTS: Tuple[str, ...] = (
     "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint",
 )
 
-_H2X_31DOF_JOINTS: Tuple[str, ...] = _G1_29DOF_JOINTS + (
-    "head_yaw_joint", "head_pitch_joint",
+# Exact 31 actuated joints from unitreerobotics/unitree_ros: robots/h2x_description/h2x_YH.urdf (51 links, 50 joints total)
+_H2X_31DOF_JOINTS: Tuple[str, ...] = (
+    "left_hip_pitch_joint", "left_hip_roll_joint", "left_hip_yaw_joint",
+    "left_knee_joint", "left_ankle_pitch_joint", "left_ankle_roll_joint",
+    "right_hip_pitch_joint", "right_hip_roll_joint", "right_hip_yaw_joint",
+    "right_knee_joint", "right_ankle_pitch_joint", "right_ankle_roll_joint",
+    "waist_yaw_joint", "waist_roll_joint", "waist_pitch_joint",
+    "head_pitch_joint", "head_yaw_joint",
+    "left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint",
+    "left_elbow_joint", "left_wrist_roll_joint", "left_wrist_pitch_joint", "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint",
+    "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint",
+)
+
+_R1_26DOF_JOINTS: Tuple[str, ...] = (
+    "left_hip_pitch_joint", "left_hip_roll_joint", "left_hip_yaw_joint",
+    "left_knee_joint", "left_ankle_pitch_joint", "left_ankle_roll_joint",
+    "right_hip_pitch_joint", "right_hip_roll_joint", "right_hip_yaw_joint",
+    "right_knee_joint", "right_ankle_pitch_joint", "right_ankle_roll_joint",
+    "waist_yaw_joint", "waist_pitch_joint",
+    "left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint",
+    "left_elbow_joint", "left_wrist_roll_joint", "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint",
+    "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_yaw_joint",
+)
+
+# Dual 7-DoF manipulation arms (Unitree R1-7a household & bimanual skill suite)
+_R1_7A_14DOF_JOINTS: Tuple[str, ...] = (
+    "left_arm_j1_joint", "left_arm_j2_joint", "left_arm_j3_joint",
+    "left_arm_j4_joint", "left_arm_j5_joint", "left_arm_j6_joint", "left_arm_j7_joint",
+    "right_arm_j1_joint", "right_arm_j2_joint", "right_arm_j3_joint",
+    "right_arm_j4_joint", "right_arm_j5_joint", "right_arm_j6_joint", "right_arm_j7_joint",
 )
 
 _QUADRUPED_12DOF_JOINTS: Tuple[str, ...] = (
@@ -53,10 +83,11 @@ SIM2REAL_PROFILES: Mapping[str, Mapping[str, Any]] = MappingProxyType({
         "sdk2_quat_order": "wxyz",
     }),
     "h2_x_31dof": MappingProxyType({
-        "platform": "Unitree H2 / H2-X (31-DoF)",
+        "platform": "Unitree H2 / H2-X (31-DoF · h2x_YH.urdf)",
         "morphology": "humanoid",
         "gantry_required": True,
         "dof": 31,
+        "urdf_source_ref": "unitreerobotics/unitree_ros:robots/h2x_description/h2x_YH.urdf",
         "joints": _H2X_31DOF_JOINTS,
         "max_kp": Fraction("400"),
         "max_kd": Fraction("20"),
@@ -67,6 +98,40 @@ SIM2REAL_PROFILES: Mapping[str, Mapping[str, Any]] = MappingProxyType({
         "min_policy_hz": 20,
         "max_policy_hz": 200,
         "supported_low_level_hz": (200, 500, 1000),
+        "sdk2_quat_order": "wxyz",
+    }),
+    "r1_26dof": MappingProxyType({
+        "platform": "Unitree R1 / R1-D (26-DoF Compact Humanoid)",
+        "morphology": "humanoid",
+        "gantry_required": True,
+        "dof": 26,
+        "joints": _R1_26DOF_JOINTS,
+        "max_kp": Fraction("180"),
+        "max_kd": Fraction("10"),
+        "min_damping_estop_kd": Fraction("1.5"),
+        "max_torque_nm": Fraction("80"),
+        "max_action_scale": Fraction("1.0"),
+        "max_abs_default_pos_rad": Fraction("3.15"),
+        "min_policy_hz": 20,
+        "max_policy_hz": 200,
+        "supported_low_level_hz": (200, 500),
+        "sdk2_quat_order": "wxyz",
+    }),
+    "r1_7a_14dof": MappingProxyType({
+        "platform": "Unitree R1-7a Dual 7-DoF Arm Kit (14-DoF)",
+        "morphology": "bimanual_arm",
+        "gantry_required": False,
+        "dof": 14,
+        "joints": _R1_7A_14DOF_JOINTS,
+        "max_kp": Fraction("120"),
+        "max_kd": Fraction("8"),
+        "min_damping_estop_kd": Fraction("1"),
+        "max_torque_nm": Fraction("50"),
+        "max_action_scale": Fraction("0.8"),
+        "max_abs_default_pos_rad": Fraction("3.15"),
+        "min_policy_hz": 20,
+        "max_policy_hz": 200,
+        "supported_low_level_hz": (200, 500),
         "sdk2_quat_order": "wxyz",
     }),
     "go2_12dof": MappingProxyType({

@@ -1,0 +1,53 @@
+{
+  "bundle_id": "synthetic_r1_7a_household_skills_v21",
+  "robot_profile": "r1_7a_14dof",
+  "mapping": {
+    "robot_profile": "r1_7a_14dof",
+    "sim_joint_order": [
+      "left_arm_j1_joint", "left_arm_j2_joint", "left_arm_j3_joint",
+      "left_arm_j4_joint", "left_arm_j5_joint", "left_arm_j6_joint", "left_arm_j7_joint",
+      "right_arm_j1_joint", "right_arm_j2_joint", "right_arm_j3_joint",
+      "right_arm_j4_joint", "right_arm_j5_joint", "right_arm_j6_joint", "right_arm_j7_joint"
+    ],
+    "sdk2_joint_order": [
+      "left_arm_j1_joint", "left_arm_j2_joint", "left_arm_j3_joint",
+      "left_arm_j4_joint", "left_arm_j5_joint", "left_arm_j6_joint", "left_arm_j7_joint",
+      "right_arm_j1_joint", "right_arm_j2_joint", "right_arm_j3_joint",
+      "right_arm_j4_joint", "right_arm_j5_joint", "right_arm_j6_joint", "right_arm_j7_joint"
+    ],
+    "sim_to_sdk2_map": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+    "default_joint_pos_rad": [0.0, 0.2, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0, -0.2, 0.0, -0.5, 0.0, 0.0, 0.0],
+    "action_scale": 0.25
+  },
+  "gains": {
+    "robot_profile": "r1_7a_14dof",
+    "policy_hz": 50,
+    "low_level_hz": 500,
+    "kp": [60.0, 60.0, 50.0, 50.0, 35.0, 35.0, 30.0, 60.0, 60.0, 50.0, 50.0, 35.0, 35.0, 30.0],
+    "kd": [2.5, 2.5, 2.0, 2.0, 1.5, 1.5, 1.2, 2.5, 2.5, 2.0, 2.0, 1.5, 1.5, 1.2],
+    "torque_limits_nm": [36.0, 36.0, 30.0, 30.0, 20.0, 20.0, 18.0, 36.0, 36.0, 30.0, 30.0, 20.0, 20.0, 18.0],
+    "damping_estop_kd": 2.0
+  },
+  "obs_contract": {
+    "robot_profile": "r1_7a_14dof",
+    "history_len": 1,
+    "expected_obs_dim": 45,
+    "expected_action_dim": 14,
+    "clip_obs": 50.0,
+    "clip_actions": 5.0,
+    "sim_quat_order": "wxyz",
+    "sdk2_quat_order": "wxyz",
+    "quat_remap_enabled": false,
+    "obs_terms": [
+      {"name": "ee_pose_delta", "dim": 3},
+      {"name": "joint_pos_rel", "dim": 14},
+      {"name": "joint_vel", "dim": 14},
+      {"name": "last_actions", "dim": 14}
+    ]
+  },
+  "physical_checklist": {
+    "mujoco_dry_run_passed": true,
+    "wired_estop_verified": true,
+    "overhead_gantry_ready": false
+  }
+}

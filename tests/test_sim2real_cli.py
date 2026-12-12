@@ -35,9 +35,15 @@ from unitree_sim2real.validators import (
 class TestIOSafetyAndProfiles(unittest.TestCase):
     def test_profiles_are_immutable_and_filterable(self) -> None:
         all_p = list_profiles()
-        self.assertEqual(all_p["count"], 4)
+        self.assertEqual(all_p["count"], 6)
         hum = list_profiles(morphology="humanoid")
-        self.assertEqual({p["profile"] for p in hum["profiles"]}, {"g1_29dof", "h2_x_31dof"})
+        self.assertEqual({p["profile"] for p in hum["profiles"]}, {"g1_29dof", "h2_x_31dof", "r1_26dof"})
+        bimanual = list_profiles(morphology="bimanual_arm")
+        self.assertEqual({p["profile"] for p in bimanual["profiles"]}, {"r1_7a_14dof"})
+        self.assertEqual(
+            SIM2REAL_PROFILES["h2_x_31dof"]["joints"][15:17],
+            ("head_pitch_joint", "head_yaw_joint"),
+        )
         with self.assertRaises(TypeError):
             SIM2REAL_PROFILES["g1_29dof"]["dof"] = 99  # type: ignore[index]
 
@@ -440,6 +446,9 @@ class TestBundleAndCLI(unittest.TestCase):
             ["check-gains", str(EXAMPLES_DIR / "sample_g1_gains.json"), "--strict"],
             ["check-obs", str(EXAMPLES_DIR / "sample_g1_obs.json"), "--strict"],
             ["audit-bundle", str(EXAMPLES_DIR / "sample_g1_bundle.json"), "--strict"],
+            ["audit-bundle", str(EXAMPLES_DIR / "sample_h2x_bundle.json"), "--strict"],
+            ["audit-bundle", str(EXAMPLES_DIR / "sample_r1_7a_bundle.json"), "--strict"],
+            ["check-presets", "--strict"],
         ]
         for c in cmds:
             proc = self._run_cli(*c)

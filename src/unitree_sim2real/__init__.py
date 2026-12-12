@@ -1,4 +1,4 @@
-"""Sim2Real Pre-Flight Validator & CycloneDDS / ROS 2 Network Doctor for Unitree Robots (v2.0.0)."""
+"""Sim2Real Pre-Flight Validator & CycloneDDS / ROS 2 Network Doctor for Unitree Robots (v2.1.0)."""
 
 from unitree_sim2real.cyclonedds_doctor import (
     ROBOT_DDS_PROFILES,
@@ -26,4 +26,4 @@ __all__ = [
     "render_docker_compose",
     "scaffold_docker_stack",
 ]
-__version__ = "2.0.0"
+__version__ = "2.1.0"

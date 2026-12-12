@@ -73,6 +73,26 @@ ROBOT_DDS_PROFILES: Dict[str, Dict[str, Any]] = {
         "key_topics": ["rt/lowstate", "rt/sportmodestate", "rt/lf/bmsstate"],
         "notes": "Use wired NIC with MTU >= 1500 and peer unicast if industrial switches block multicast.",
     },
+    "r1": {
+        "canonical_profile": "r1_26dof",
+        "display_name": "Unitree R1 / R1-D (26-DoF Humanoid)",
+        "default_domain_id": 0,
+        "recommended_rmem_bytes": 10 * 1024 * 1024,
+        "recommended_mtu": 1500,
+        "low_level_hz": 500,
+        "key_topics": ["rt/lowstate", "rt/lowcmd", "rt/arm_sdk"],
+        "notes": "Compact R&D humanoid; bind wired Ethernet NIC for deterministic 500 Hz feedback.",
+    },
+    "r1-7a": {
+        "canonical_profile": "r1_7a_14dof",
+        "display_name": "Unitree R1-7a Dual 7-DoF Arm Kit (14-DoF)",
+        "default_domain_id": 0,
+        "recommended_rmem_bytes": 8 * 1024 * 1024,
+        "recommended_mtu": 1500,
+        "low_level_hz": 500,
+        "key_topics": ["rt/arm_sdk", "rt/lowstate", "rt/hand_state"],
+        "notes": "Bimanual 7-DoF manipulation bench for tabletop & household skill validation.",
+    },
 }
 
 _ROBOT_ALIASES = {
@@ -86,6 +106,12 @@ _ROBOT_ALIASES = {
     "go2_12dof": "go2",
     "b2": "b2",
     "b2_12dof": "b2",
+    "r1": "r1",
+    "r1_26dof": "r1",
+    "r1-d": "r1",
+    "r1-7a": "r1-7a",
+    "r1_7a": "r1-7a",
+    "r1_7a_14dof": "r1-7a",
 }
 
 
@@ -420,9 +446,21 @@ def _read_bounded_xml_file(path: Path, max_bytes: int = 256 * 1024) -> str:
 
 
 def _resolve_file_uri(uri_str: str) -> Path:
+    if uri_str.startswith("file://"):
+        rest = unquote(uri_str[7:])
+        if rest.lower().startswith("localhost/"):
+            rest = rest[len("localhost"):]
+        # Normalize Windows file:///C:/... and file://C:\... URIs
+        if len(rest) >= 3 and rest[0] == "/" and rest[2] == ":" and rest[1].isalpha():
+            rest = rest[1:]
+        if len(rest) >= 2 and rest[1] == ":" and rest[0].isalpha():
+            return Path(rest)
+        if rest:
+            return Path(rest)
     parsed = urlparse(uri_str)
     raw_path = unquote(parsed.path)
-    # Normalize Windows file:///C:/... URIs
+    if parsed.netloc and len(parsed.netloc) == 2 and parsed.netloc[1] == ":" and parsed.netloc[0].isalpha():
+        raw_path = parsed.netloc + raw_path
     if len(raw_path) >= 3 and raw_path[0] == "/" and raw_path[2] == ":" and raw_path[1].isalpha():
         raw_path = raw_path[1:]
     return Path(raw_path)

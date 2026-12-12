@@ -89,7 +89,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     # v1.0.0 backward-compatible commands
     p_prof = sub.add_parser("profiles", help="List built-in immutable synthetic Unitree Sim2Real QA profiles.")
-    p_prof.add_argument("--morphology", choices=["humanoid", "quadruped"], default=None, help="Filter by morphology.")
+    p_prof.add_argument("--morphology", choices=["humanoid", "quadruped", "bimanual_arm"], default=None, help="Filter by morphology.")
+
+    p_pre = sub.add_parser("check-presets", help="Run Sim2Real preflight checks across all built-in example bundles (G1, H2-X, R1-7a).")
+    p_pre.add_argument("--examples-dir", type=Path, default=None, help="Optional examples directory containing sample_*_bundle.json.")
+    p_pre.add_argument("--safety-scale", type=str, default="0.90", help="Exact decimal safety scale in (0, 1.0] (default: 0.90).")
+    p_pre.add_argument("--strict", action="store_true", help="Exit 1 if any bundle fails audit.")
 
     p_map = sub.add_parser("check-mapping", help="Validate Sim-to-SDK2 joint order bijection, default poses, and action scale.")
     p_map.add_argument("file", type=Path, help="Path to joint mapping JSON file.")
@@ -146,6 +151,25 @@ def _dispatch(args: argparse.Namespace) -> int:
         res = check_obs_file(args.file)
     elif cmd == "audit-bundle":
         res = audit_bundle_file(args.file, safety_scale=args.safety_scale)
+    elif cmd == "check-presets":
+        ex_dir = args.examples_dir or (Path(__file__).resolve().parents[2] / "examples")
+        if not ex_dir.is_dir():
+            raise InputValidationError("FILE_NOT_FOUND", f"Examples directory not found: {ex_dir}")
+        bundles = sorted(ex_dir.glob("sample_*_bundle.json"))
+        if not bundles:
+            raise InputValidationError("FILE_NOT_FOUND", f"No sample_*_bundle.json files found in {ex_dir}")
+        results = []
+        for bp in bundles:
+            aud = audit_bundle_file(bp, safety_scale=args.safety_scale)
+            results.append({"file": bp.name, "robot_profile": aud.get("robot_profile"), "passed": aud.get("passed"), "error_count": len(aud.get("errors", []))})
+        res = {
+            "schema": "unitree_sim2real_presets/2.1",
+            "examples_dir": str(ex_dir),
+            "total": len(results),
+            "passed_count": sum(1 for r in results if r["passed"]),
+            "passed": all(r["passed"] for r in results),
+            "bundles": results,
+        }
     elif cmd in ("diagnose", "dds-diagnose"):
         res = diagnose_cyclonedds(
             iface=args.iface,
