@@ -65,4 +65,12 @@ unitree-sim2real check-presets --strict
 ## 📄 开源协议与维护方
 
 代码与文档按 **Apache-2.0 协议**（[`LICENSE`](LICENSE)）开源，安全报告见 [`SECURITY.md`](SECURITY.md)。
-由 [GUMA Robots](https://www.lllrobots.com/) 维护 — 商业车队与动作软件：GUMA Robots Studio &amp; GUMA Motion Studio。
+由 [GUMA Robots](https://www.lllrobots.com/) 维护 — 商业车队与动作软件：Robots Studio &amp; Motion Studio。
+
+---
+
+## 配套开源生态与免登录在线工作台
+
+- **免登录在线交互工作台**：[Robots Studio](https://www.lllrobots.com/studio-demo/) · [Motion Studio](https://www.lllrobots.com/motion-demo/) · [DAQ Center](https://www.lllrobots.com/daq-demo/)
+- **开源工具与基准数据集**：[`humanoid-daq-audit`](https://github.com/guma-robots/humanoid-daq-audit)（具身数采质检） · [`awesome-unitree-robotics`](https://github.com/guma-robots/awesome-unitree-robotics)（宇树开源全栈索引） · [Hugging Face `zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench)
+- **整机采购与维保生态**：[鼓马机器人 GUMA Robots](https://www.lllrobots.com/) · [GoomRobot](https://goomrobot.com/) · [Robsbao](https://robsbao.com/)

@@ -93,4 +93,12 @@ python3 -IB -W error -m unittest discover -s tests -v
 ## 📄 License &amp; Maintainer
 
 Code and documentation are released under the **Apache-2.0 License** ([`LICENSE`](LICENSE)). See [`SECURITY.md`](SECURITY.md) for security reporting.
-Maintained by [GUMA Robots](https://www.lllrobots.com/) — commercial fleet &amp; motion tools: GUMA Robots Studio &amp; GUMA Motion Studio.
+Maintained by [GUMA Robots](https://www.lllrobots.com/) — commercial fleet &amp; motion tools: Robots Studio &amp; Motion Studio.
+
+---
+
+## Companion Open-Source Ecosystem & Online Workbenches
+
+- **Zero-Login Online Workbenches**: [Robots Studio](https://www.lllrobots.com/studio-demo/) · [Motion Studio](https://www.lllrobots.com/motion-demo/) · [DAQ Center](https://www.lllrobots.com/daq-demo/)
+- **Open Tools & Benchmark Data**: [`humanoid-daq-audit`](https://github.com/guma-robots/humanoid-daq-audit) (Episode QA) · [`awesome-unitree-robotics`](https://github.com/guma-robots/awesome-unitree-robotics) (Curated Index) · [Hugging Face `zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench)
+- **Hardware & Fleet Sourcing**: [GUMA Robots](https://www.lllrobots.com/) · [GoomRobot](https://goomrobot.com/) · [Robsbao](https://robsbao.com/)
