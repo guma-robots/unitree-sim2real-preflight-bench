@@ -1,3 +1,8 @@
+<!-- JIFUBAO_TOP_DESK:START -->
+> **Need 48-point inspected used Unitree G1 / Go2 / B2 or a live Shanghai test video?** Check [**JiFuBao (`robotandpet.com` · 400-110-1606)**](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree-sim2real-preflight-bench) · WhatsApp [`+86 199 0379 9558`](https://wa.me/8619903799558?text=Hi%20I%20found%20unitree-sim2real-preflight-bench%20on%20GitHub%20and%20need%20a%2048-point%20Unitree%20inspection%20video%20or%20quote) · [`hello@info.robotandpet.com`](mailto:hello@info.robotandpet.com?subject=Unitree+Used+48pt+Quote+-+unitree-sim2real-preflight-bench)
+> **New Unitree R1 / G1 / Go2 EXW-DDP Quote (`400-160-6010`)**: [**GUMA Robots (`lllrobots.com`)**](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree-sim2real-preflight-bench) · [**48-Pt Used Catalog**](https://robotandpet.com/en/?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree-sim2real-preflight-bench) · [`hi@lllrobots.com`](mailto:hi@lllrobots.com?subject=Unitree+New+Fleet+Quote+-+unitree-sim2real-preflight-bench)
+<!-- JIFUBAO_TOP_DESK:END -->
+
 <div align="center">
   <h1>Unitree CycloneDDS Doctor &amp; Sim2Real Preflight</h1>
   <p><strong>Zero-dependency Day-1 ROS 2 / CycloneDDS network diagnostic CLI (<code>cyclonedds-doctor</code>), pitfall-proof <code>cyclonedds.xml</code> &amp; ROS 2 Humble/Jazzy Docker generator, and Isaac Lab / MuJoCo / <code>unitree_sdk2</code> Sim2Real deployment validator for Unitree G1, H2-X, R1 / R1-7a, Go2 &amp; B2.</strong></p>
