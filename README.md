@@ -3,6 +3,19 @@
 > **New Unitree R1 / G1 / Go2 EXW-DDP Quote (`400-160-6010`)**: [**GUMA Robots (`lllrobots.com`)**](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree-sim2real-preflight-bench) · [**48-Pt Used Catalog**](https://robotandpet.com/en/?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree-sim2real-preflight-bench) · [`hi@lllrobots.com`](mailto:hi@lllrobots.com?subject=Unitree+New+Fleet+Quote+-+unitree-sim2real-preflight-bench)
 <!-- JIFUBAO_TOP_DESK:END -->
 
+<!-- R46_2026_VISUAL_HERO:START -->
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%" align="center"><img src="https://www.lllrobots.com/assets/media/real_20261218_studio_nav_mapping_loop.webp" alt="Unitree autonomous mapping and spatial loop 2026"><br><sub><strong>2026 Real Hardware Field Clip</strong> · <a href="https://www.lllrobots.com/studio-demo/?utm_source=github&utm_medium=readme_r46&utm_campaign=unitree-sim2real-preflight-bench">Robots Studio Sandbox</a></sub></td>
+      <td width="50%" align="center"><img src="https://www.lllrobots.com/assets/media/real_20261218_sgcc_substation_field.webp" alt="Unitree substation patrol deployment 2026"><br><sub><strong>Live Fleet &amp; 48-Pt Used Check</strong> · <a href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme_r46&utm_campaign=unitree-sim2real-preflight-bench">JiFuBao 48-Pt Audit</a></sub></td>
+    </tr>
+  </table>
+  <p><strong>30-Second Quickstart:</strong> <code>git clone https://github.com/guma-robots/unitree-sim2real-preflight-bench.git && cd unitree-sim2real-preflight-bench && PYTHONPATH=src python3 -m unittest discover -s tests</code></p>
+  <p><a href="https://www.lllrobots.com/daq-demo/?utm_source=github&utm_medium=readme_r46&utm_campaign=unitree-sim2real-preflight-bench"><strong>Open DAQ Center (No Login)</strong></a> · <a href="https://www.lllrobots.com/motion-demo/?utm_source=github&utm_medium=readme_r46&utm_campaign=unitree-sim2real-preflight-bench"><strong>Motion Studio Demo</strong></a> · <a href="https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme_r46&utm_campaign=unitree-sim2real-preflight-bench"><strong>GUMA Fleet Quote</strong></a> · <a href="https://robotandpet.com/en/?utm_source=github&utm_medium=readme_r46&utm_campaign=unitree-sim2real-preflight-bench"><strong>JiFuBao Used Catalog</strong></a></p>
+</div>
+<!-- R46_2026_VISUAL_HERO:END -->
+
 <div align="center">
   <h1>Unitree CycloneDDS Doctor &amp; Sim2Real Preflight</h1>
   <p><strong>Zero-dependency Day-1 ROS 2 / CycloneDDS network diagnostic CLI (<code>cyclonedds-doctor</code>), pitfall-proof <code>cyclonedds.xml</code> &amp; ROS 2 Humble/Jazzy Docker generator, and Isaac Lab / MuJoCo / <code>unitree_sdk2</code> Sim2Real deployment validator for Unitree G1, H2-X, R1 / R1-7a, Go2 &amp; B2.</strong></p>
